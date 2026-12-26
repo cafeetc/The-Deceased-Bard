@@ -21,3 +21,7 @@ GitHub: https://github.com/cafeetc/The-Deceased-Bard
 ## Verified MVP flow
 
 The scene maker was verified locally over HTTP: create a full-frame intertitle, create an over-scene intertitle, confirm both timeline items, export `Untitled scene.json`, reopen it, and confirm both intertitles remain on the timeline. The preserved 148.5.1 runtime remains available separately as the full reference build.
+
+## MVP smoke test
+
+Launch with `python3 -m http.server 8766` from this directory, then open `/scene-maker.html` in a desktop browser. Click `New`, choose a character, choose `Walk` or `Stroll`, and use the gait strip or drag the actor on the white stage. Add a full-frame title from 0–3 seconds, add an over-scene title from 3–6 seconds, scrub through both, then press `Play`. Save the scene, reopen the exported JSON, and replay it. Press `Record video` and confirm the downloaded WebM includes the white stage, performance, and title sequence. The same scene JSON is the editable handoff format.
