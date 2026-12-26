@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Deceased Bard — MVP Scene Maker</title>
+  <style>
+    :root { color-scheme: light; font: 13px system-ui, sans-serif; background: #fff; color: #26231f; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; background: #fff; }
+    body { display: grid; grid-template-rows: 34px 1fr; overflow: hidden; }
+    header { display: flex; align-items: center; gap: 12px; padding: 0 12px; border-bottom: 1px solid #d8d4ca; background: #fff; }
+    header strong { letter-spacing: .08em; font-size: 12px; }
+    header span { color: #716b61; }
+    header a { margin-left: auto; color: #59428b; }
+    iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+  </style>
+</head>
+<body>
+  <header><strong>THE DECEASED BARD</strong><span>MVP scene maker · white stage</span><a href="Scrooge-X-Marley-148.5.1-Command-Registry.html" target="_blank" rel="noopener">Open full runtime</a></header>
+  <iframe id="runtime" title="Deceased Bard MVP scene maker" src="Scrooge-X-Marley-148.5.1-Command-Registry.html"></iframe>
+  <script>
+    const hide = [
+      '#fightbar', '#spar', '#detailControls', '#physicsToggle', '#physicsControls',
+      '#pencilToggle', '#pencilDraw', '#inkClear', '#dance', '#danceSettings',
+      '#touchToggle', '#abstract-forms-file', '#gaitIngredientsToggle',
+      '#gaitIngredientsPanel', '#run-elasticity-control', '#gait-spectrum-control',
+      '#load-control-strip', '#neutral-ground', '#binary-menu', '#consoleDock',
+      '#binary-terminal', '#physicalProps', '#climbSupportGuides', '#cutoutSheet',
+      '#sdkLocomotionLabel', '#sdkCameraLabel', '#sdkActorLabel', '#sdkProductionLabel',
+      '#sdkSpeechLabel', '#sm147Tab', '#fdMenuVariants', '#ls-sync-toggle'
+    ];
+    const collapse = ['#rigDock'];
+    const cut = () => {
+      const doc = document.getElementById('runtime').contentDocument;
+      if (!doc) return;
+      const style = doc.getElementById('deceased-bard-mvp-surface-cut') || doc.createElement('style');
+      style.id = 'deceased-bard-mvp-surface-cut';
+      style.textContent = `${hide.join(',')} { display:none !important; } ${collapse.join(',')} { display:none !important; }`;
+      if (!style.parentNode) doc.head.append(style);
+      doc.documentElement.classList.add('deceased-bard-mvp');
+    };
+    document.getElementById('runtime').addEventListener('load', () => {
+      cut();
+      const doc = document.getElementById('runtime').contentDocument;
+      // The reference runtime finishes building its panels shortly after load.
+      // Apply the cut once more after that settling window; avoid observing the
+      // whole animated runtime, which would create needless work and feedback.
+      setTimeout(cut, 1200);
+    });
+  </script>
+</body>
+</html>
