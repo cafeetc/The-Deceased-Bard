@@ -6,6 +6,8 @@ Recovered Cafe Et Cetera / Film Desk 067 performance artifact.
 
 - `cafe.html` — recovered single-file runtime, preserved from the local Cafe artifact.
 - `Scrooge-X-Marley-148.5.1-Command-Registry.html` — latest supplied artifact, preserved verbatim as the current candidate.
+- `mvp.html` — reversible MVP entry point with the reduced Stage, Timeline, Inspector, and Export surface.
+- `BASELINE.md` — source lock, scope cut, and rollback notes.
 
 ## Recovery status
 
